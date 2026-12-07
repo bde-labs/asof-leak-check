@@ -1,3 +1,4 @@
+import sys
 from typing import List, TextIO
 from .check import check_rows
 from .load import InputError, parse_csv, read_text
@@ -28,3 +29,8 @@ def main(argv: List[str], stdout: TextIO, stderr: TextIO) -> int:
     output, code = render(check_rows(vintages, features, allow), (paths[0], paths[1]), len(vintages), len(features))
     stdout.write(output)
     return code
+
+
+def main_cli() -> int:
+    """Console-script entry point: run with the process argv and standard streams."""
+    return main(sys.argv[1:], sys.stdout, sys.stderr)
